@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "A sublist criterion for exact Glamsterdam block gas totals",
+  "claim": "From Glamsterdam, fix ordered rows of sender, ordinary transaction, combined gas left and refund counter. Write x for pre-refund spend, F for the calldata floor, c for truncated x minus F, and t for max(x,F). The native block parts sum to execution E and state S for some counted state readings between zero and x exactly when there are naturals L,W with E+L=sum t, S=L+W, L at most sum c, and a sublist whose sum c is at most L and whose sum of x minus c is at least W.",
+  "novelty": "The state readings are coupled through two prescribed totals. Every unit of state reduces execution by one until the floor binds. Only rows that exhaust this reduction can absorb further state. Paying for those rows first allows an ordered reconstruction from two inequalities on one sublist.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/6250",
+      "relationship": "Fixes individual state readings and varies spend for payer bills. Here spend is fixed and individual state readings are unknown."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/6480",
+      "relationship": "Bounds separate worst cases under replacements. Here both totals must hold on a single reading list."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/728",
+      "relationship": "Forward block gas identities."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/3188",
+      "relationship": "Bounds the gap between receipts and header gas."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/pull/4039",
+      "relationship": "Justifies the state bound for ordinary transaction accounting."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/pull/6048",
+      "relationship": "Computes native aggregates from known parts."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/pull/7594",
+      "relationship": "Relates known transaction runs to receipt and header gas."
+    }
+  ],
+  "research_direction": "Execution layer correctness of EIP-8037 block gas accounting.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Independent decomposition of the native floor into execution reduction and residual capacity. Uses pinned Settlement and Lean core."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/floor-subset.json",
+    "reproduce": "Check FloorSubset.complete with policy v7 and EthLib ffee2219."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin (alaminvyn) owns the contribution. Codex developed the mathematics and formal proof.",
+    "agent": {
+      "harness": "Codex",
+      "workflow": "Standalone discovery, Lean development and local checks"
+    }
+  },
+  "limitations": "Arithmetic feasibility at transactionBlockGas and BlockGas.sum. Does not imply that a particular message execution realizes a reconstructed reading, or recover spends from receipts. No complexity bound."
+}
