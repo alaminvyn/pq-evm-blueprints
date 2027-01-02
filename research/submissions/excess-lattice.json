@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "Sharp inverse progressions for EIP-7918 excess blob gas replay",
+  "claim": "Fix fork, schedule and usage u. Write T for target gas, A for the reserve increment and u + d = T + A with natural d. If two ordered initial excesses reach the same positive excess after n arbitrary execution fees, their difference is k times d for k at most n. Every intervening stride point has that outcome and stays between both traces at every prefix. From Fusaka at target usage with positive stride, n + 1 distinct starts can coincide for every n under one repeated fee chosen for n.",
+  "novelty": "Recover the stride from positive terminal equality despite resets. A downward switch can reverse ordinary order but consumes only one stride on a shared residue. A first price crossing holds one endpoint fixed while the other catches it in exactly n steps.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/6688",
+      "relationship": "Forward output bands lose the starting multiplicities."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/7114",
+      "relationship": "Pending work counts reserve activations from fixed excess to partition initial fees. The elementary count identity is shared. Here starting excess varies and fees are fixed across traces."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/3982",
+      "relationship": "Reserve threshold comparison."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/465",
+      "relationship": "One-step order reversal motivates the distinction between ordinary and stride order."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/682",
+      "relationship": "Admission frequency on one orbit."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/pull/7571",
+      "relationship": "Forward regimes under constant fees."
+    }
+  ],
+  "research_direction": "Execution layer fee transition correctness and exact inverse reconstruction.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from the two native translations and a first price crossing. Uses pinned EthLib one-step rules, fee monotonicity, a fee lower bound and Lean core."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/excess-lattice.json",
+    "reproduce": "Check ExcessLattice.complete under policy v7 with EthLib ffee2219."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin (alaminvyn) owns the contribution. Codex developed the mathematics and formal proof.",
+    "agent": {
+      "harness": "Codex",
+      "workflow": "Standalone discovery, Lean development and local checks"
+    }
+  },
+  "limitations": "Natural-number transition only. No header validity or reachability claim. Sharp examples need unbounded inputs. No reconstruction guarantee for terminal zero or changing usage."
+}
